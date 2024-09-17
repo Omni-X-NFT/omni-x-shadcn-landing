@@ -20,7 +20,7 @@ const PaginationContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn("flex flex-row items-center gap-1", className)}
+    className={cn("flex flex-row items-center gap-[10px]", className)}
     {...props}
   />
 ))
@@ -42,7 +42,7 @@ type PaginationLinkProps = {
 const PaginationLink = ({
   className,
   isActive,
-  size = "icon",
+  size = "default",
   ...props
 }: PaginationLinkProps) => (
   <a
@@ -107,7 +107,18 @@ const PaginationEllipsis = ({
 PaginationEllipsis.displayName = "PaginationEllipsis"
 
 const PaginationAbout = ({className }: React.ComponentProps<"div">) => (
-  <div className={className} ></div>
+  <div className={'my-[-1]' + className} ></div>
+)
+
+const PaginationArena = ({className }: React.ComponentProps<"div">) => (
+  <div className={'my-[-1] flex flex-col' + className}>
+    <span>
+    ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ.
+    </span>
+    <span>
+    ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.
+    </span>
+  </div>
 )
 
 export {
@@ -118,5 +129,6 @@ export {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  PaginationAbout
+  PaginationAbout,
+  PaginationArena
 }

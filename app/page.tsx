@@ -1,15 +1,16 @@
 'use client'
-
+import { useState, useMemo } from 'react';
 import Image from "next/image";
 import {
   Pagination,
   PaginationContent,
   PaginationItem,
   PaginationLink,
-  PaginationAbout
+  PaginationAbout,
+  PaginationArena
 } from "@/components/ui/pagination"
-import { useState, useMemo } from 'react';
 import logoSVG from './logo.svg'
+import { DiscordLogoIcon, TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon } from '@radix-ui/react-icons';
 
 
 export default function Home() {
@@ -19,22 +20,25 @@ export default function Home() {
     switch(paginationType) {
       case 'about':
         return <PaginationAbout/>
+      case 'arena':
+        return <PaginationArena/>
     }
   }, [paginationType])
 
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)] bg-default-background">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-          <Image
+    <div className="flex flex-col items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
+      <div className='absolute h-screen w-screen -z-10 bg-center bg-cover bg-no-repeat bg-default-background blur-md'></div>
+      <Image
             aria-hidden
             src={logoSVG}
             alt="Omni X icon"
             width={40}
             height={40}
-            className='fixed left-3 top-3 cursor-pointer'
+            className='fixed left-12 top-6 cursor-pointer'
             onClick={() => {setPaginationType('about')}}
           />
-        <h1 className="font-large">Explore Omni X</h1>
+      <main className="flex flex-col gap-8 row-start-2 items-center justify-start">  
+        <div className="text-5xl text-[#FAFAFA] text-center min-w-[100%]">Explore Omni X</div>
         <Pagination>
           <PaginationContent>
             <PaginationItem>
@@ -54,8 +58,8 @@ export default function Home() {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <div className="flex gap-4 items-center flex-col sm:flex-row border-[#52525B] border rounded-6">
-          <h2>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
+        <div className="flex bg-black/75 gap-4 items-center flex-col sm:flex-row border-[#52525B] border rounded-6 px-4 py-2">
+          <h2 className='text-[#52525B]'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
           {PaginationResult}
         </div>
       </main>
@@ -66,10 +70,8 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Image
+          <FileTextIcon
             aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="Terms of Service icon"
             width={16}
             height={16}
           />
@@ -81,15 +83,65 @@ export default function Home() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Image
+          <ListBulletIcon
             aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
             width={16}
             height={16}
           />
           Docs
         </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://twitter.com/omnix_nft"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <TwitterLogoIcon
+            aria-hidden
+            width={16}
+            height={16}
+          />
+          Twitter
+        </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://discord.gg/omni-x-836656795736473600"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <DiscordLogoIcon
+            aria-hidden
+            width={16}
+            height={16}
+          />
+          Discord
+        </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://github.com/Omni-X-NFT"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <GitHubLogoIcon
+            width={16}
+            height={16}
+          />
+          Github
+        </a>
+        <a
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
+          href="https://t.me/omni_x_nft"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <PaperPlaneIcon
+            width={16}
+            height={16}
+          />
+          Telegram
+        </a>
+        
+
       </footer>
     </div>
   );
