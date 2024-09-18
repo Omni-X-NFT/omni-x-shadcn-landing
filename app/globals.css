@@ -21,6 +21,10 @@ body {
   overflow: hidden;
 }
 
+h3 {
+  font-size: x-large;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

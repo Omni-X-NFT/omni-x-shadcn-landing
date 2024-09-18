@@ -8,7 +8,7 @@ const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
     role="navigation"
     aria-label="pagination"
-    className={cn("mx-auto flex w-full justify-center", className)}
+    className={cn("flex justify-center", className)}
     {...props}
   />
 )
@@ -111,7 +111,7 @@ const PaginationAbout = ({className }: React.ComponentProps<"div">) => (
 )
 
 const PaginationArena = ({className }: React.ComponentProps<"div">) => (
-  <div className={'my-[-1] flex flex-col' + className}>
+  <div className={className}>
     <span>
     ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ.
     </span>

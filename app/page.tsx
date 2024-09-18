@@ -9,8 +9,20 @@ import {
   PaginationAbout,
   PaginationArena
 } from "@/components/ui/pagination"
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 import logoSVG from './logo.svg'
 import { DiscordLogoIcon, TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon } from '@radix-ui/react-icons';
+import { Button } from '@/components/ui/button'
+import { ScrollArea } from '@/components/ui/scroll-area';
+import Terms from '@/components/ui/terms'
 
 
 export default function Home() {
@@ -34,13 +46,13 @@ export default function Home() {
             alt="Omni X icon"
             width={40}
             height={40}
-            className='fixed left-12 top-6 cursor-pointer'
+            className='fixed left-12 top-6 cursor-pointer hidden sm:block'
             onClick={() => {setPaginationType('about')}}
           />
       <main className="flex flex-col gap-8 row-start-2 items-center justify-start">  
-        <div className="text-5xl text-[#FAFAFA] text-center min-w-[100%]">Explore Omni X</div>
+        <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
         <Pagination>
-          <PaginationContent>
+          <PaginationContent className='flex flex-wrap'>
             <PaginationItem>
               <PaginationLink href="#" onClick={() => setPaginationType('about')} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
             </PaginationItem>
@@ -58,25 +70,41 @@ export default function Home() {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <div className="flex bg-black/75 gap-4 items-center flex-col sm:flex-row border-[#52525B] border rounded-6 px-4 py-2">
+        <div className="flex bg-black/75 gap-4 items-center flex-col border-[#52525B] border rounded-6 px-4 py-2">
           <h2 className='text-[#52525B]'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
-          {PaginationResult}
+          <div className='my-[-1] flex flex-col'>
+            {PaginationResult}
+          </div>
         </div>
       </main>
       <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center absolute bottom-4">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://omni-x.io/terms"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FileTextIcon
-            aria-hidden
-            width={16}
-            height={16}
-          />
-          Terms of Service
-        </a>
+        <Drawer>
+        <DrawerTrigger asChild>
+          <span
+            className="flex items-center gap-2 hover:underline hover:underline-offset-4 cursor-pointer"
+          >
+            <FileTextIcon
+              aria-hidden
+              width={16}
+              height={16}
+            />
+            Terms of Service
+          </span>
+        </DrawerTrigger>
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle className='text-xl'>Terms of Service and Privacy Policy</DrawerTitle>
+          </DrawerHeader>
+            <ScrollArea className="h-64 w-96 rounded-md" onScroll={e => e.stopPropagation()}>
+              <Terms/>
+            </ScrollArea>
+          <DrawerFooter>
+            <DrawerClose>
+              <Button variant={'secondary'}>Close</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+        </Drawer>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://docs.omni-x.io/"
