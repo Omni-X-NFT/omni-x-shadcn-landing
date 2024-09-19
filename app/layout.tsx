@@ -3,8 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Omni X Protocol",
-  description: "Landing Page for Omni X Protocol implemented with Shadcn UI and Next.js",
+  title: "Omni X",
+  description: "Start your Omni X journey on this landing page implemented with Shadcn UI and Next.js",
 };
 const inter = Inter({ subsets: ['latin'] })
 
