@@ -24,7 +24,7 @@ const PaginationContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn("flex flex-row items-center gap-[10px]", className)}
+    className={cn("flex flex-row items-center gap-[9px]", className)}
     {...props}
   />
 ))
@@ -132,7 +132,7 @@ const PaginationSend = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationDVN = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center'} >
-    <span>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, which in turn decreases the end fees for the users. Click on the button below to get started.</span>
+    <span className='mb-2'>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, which in turn decreases the end fees for the users. Click on the button below to get started.</span>
     <a href='https://docs.omni-x.io/omni-x/omnichain-infrastructure/omni-x-dvn' target='blank _noref'><Button> BUILD <ArrowTopRightIcon/></Button></a>
   </div>
 )
