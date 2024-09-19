@@ -125,7 +125,7 @@ const PaginationAbout: React.FC<PaginationAboutProps> = ({ className, onButtonCl
 const PaginationSend = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center'} >
     <span>Omni X Send is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</span>
-    <Image src={MultisenderPNG} className='my-[-3rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
+    <Image src={MultisenderPNG} className='mt-[-3rem] mb-[-2rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
     <a href='https://send.omni-x.io/' target='blank _noref'><Button> SEND <ArrowTopRightIcon/></Button></a>
   </div>
 )
@@ -147,7 +147,7 @@ const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationArena: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
   <div className={className + ' flex flex-col items-center'}>
-    <span> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</span>
+    <span className='mb-2'> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</span>
     <Button onClick={onButtonClick}> ᐃᑎᓐᓂ <ArrowTopRightIcon/></Button>
   </div>
 )
