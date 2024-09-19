@@ -122,7 +122,7 @@ const PaginationSend = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center'} >
     <span>Omni X Send is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</span>
     <Image src={MultisenderPNG} className='my-[-3rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
-    <Button> BRIDGE <ArrowTopRightIcon/></Button>
+    <Button> SEND <ArrowTopRightIcon/></Button>
   </div>
 )
 
