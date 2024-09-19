@@ -28,6 +28,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+              <div className='absolute h-screen w-screen -z-10 bg-center bg-cover bg-no-repeat bg-default-background blur-md'></div>
         {children}
       </body>
     </html>
