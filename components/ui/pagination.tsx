@@ -1,8 +1,12 @@
 import * as React from "react"
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
-
 import { cn } from "@/lib/utils"
-import { ButtonProps, buttonVariants } from "@/components/ui/button"
+import { Button, ButtonProps, buttonVariants } from "@/components/ui/button"
+import Image from 'next/image'
+import ONFTPNG from '../../app/omnichain-nft.png'
+import MultisenderPNG from '../../app/multisender.png'
+import RoadmapPNG from '../../app/roadmap.png'
+import { ArrowTopRightIcon } from '@radix-ui/react-icons'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -107,17 +111,39 @@ const PaginationEllipsis = ({
 PaginationEllipsis.displayName = "PaginationEllipsis"
 
 const PaginationAbout = ({className }: React.ComponentProps<"div">) => (
-  <div className={'my-[-1]' + className} ></div>
+  <div className={className + ' flex flex-col items-center'} >
+    <span>Omni X is the first natively omnichain NFT launchpad and ecosystem of interoperability solutions powered by LayerZero. As the world of digital collectibles and onchain worlds continues to evolve, we believe it&apos;s essential to offer a user-friendly platform for interacting with them anywhere, at once.</span>
+    <Image src={RoadmapPNG} height={600} width={1000} className='my-2' alt='Omni X Roadmap'></Image>
+    <Button> EXPLORE <ArrowTopRightIcon/></Button>
+  </div>
+)
+
+const PaginationSend = ({className }: React.ComponentProps<"div">) => (
+  <div className={className + ' flex flex-col items-center'} >
+    <span>Omni X Send is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</span>
+    <Image src={MultisenderPNG} className='my-[-3rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
+    <Button> BRIDGE <ArrowTopRightIcon/></Button>
+  </div>
+)
+
+const PaginationDVN = ({className }: React.ComponentProps<"div">) => (
+  <div className={className + ' flex flex-col items-center'} >
+    <span>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. Click on the button below to see the list of chains supported by Omni X DVN and get started.</span>
+    <Button> BUILD <ArrowTopRightIcon/></Button>
+  </div>
+)
+
+const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
+  <div className={className + ' flex flex-col items-center'} >
+    <span>Omni X NFT Launchpad is designed to streamline the process of launching NFT collections across multiple blockchains. Our launchpad enables creators to focus solely on their art and ideas, while we handle development and community support. With the power of multiple chains, creators can leverage the advantages of each blockchain and tap into an expanded community.</span>
+    <Image src={ONFTPNG} height={420} width={420} className='my-2' alt='Onft Graphic'/>
+    <Button> MINT <ArrowTopRightIcon/></Button>
+  </div>
 )
 
 const PaginationArena = ({className }: React.ComponentProps<"div">) => (
-  <div className={className}>
-    <span>
-    ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ.
-    </span>
-    <span>
-    ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.
-    </span>
+  <div className={className + ' flex flex-col items-center'}>
+    <span> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ ᐱᔨᕐᕆᐊᑦ ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</span>
   </div>
 )
 
@@ -130,5 +156,8 @@ export {
   PaginationNext,
   PaginationPrevious,
   PaginationAbout,
-  PaginationArena
+  PaginationArena,
+  PaginationDVN,
+  PaginationSend,
+  PaginationONFTs
 }

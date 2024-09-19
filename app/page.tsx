@@ -7,7 +7,10 @@ import {
   PaginationItem,
   PaginationLink,
   PaginationAbout,
-  PaginationArena
+  PaginationArena,
+  PaginationSend,
+  PaginationDVN,
+  PaginationONFTs
 } from "@/components/ui/pagination"
 import {
   Drawer,
@@ -32,6 +35,12 @@ export default function Home() {
     switch(paginationType) {
       case 'about':
         return <PaginationAbout/>
+      case 'send':
+        return <PaginationSend/>
+      case 'dvn':
+        return <PaginationDVN/>
+      case 'onfts':
+        return <PaginationONFTs/>
       case 'arena':
         return <PaginationArena/>
     }
@@ -49,7 +58,7 @@ export default function Home() {
             className='fixed left-12 top-6 cursor-pointer hidden sm:block'
             onClick={() => {setPaginationType('about')}}
           />
-      <main className="flex flex-col gap-8 row-start-2 items-center justify-start">  
+      <main className="flex flex-col relative gap-8 items-center justify-start w-full max-w-lg">  
         <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
         <Pagination>
           <PaginationContent className='flex flex-wrap'>
@@ -60,24 +69,24 @@ export default function Home() {
               <PaginationLink href="#" onClick={() => setPaginationType('send')} isActive={paginationType === 'send'}>SEND</PaginationLink>
             </PaginationItem>
             <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('dvn')} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
+              <PaginationLink href="#" onClick={() => setPaginationType('onfts')} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
             </PaginationItem>
             <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('onfts')} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
+              <PaginationLink href="#" onClick={() => setPaginationType('dvn')} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
             </PaginationItem>
             <PaginationItem>
               <PaginationLink href="#" onClick={() => setPaginationType('arena')} isActive={paginationType === 'arena'}>ᓂᐲᕐᑕᐦ</PaginationLink>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <div className="flex bg-black/75 gap-4 items-center flex-col border-[#52525B] border rounded-6 px-4 py-2">
-          <h2 className='text-[#52525B]'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
+        <div className="flex bg-black/75 items-center flex-col border-[#52525B] border rounded-6 px-4 py-2">
+          <h2 className='text-[#52525B] py-1'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
           <div className='my-[-1] flex flex-col'>
             {PaginationResult}
           </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center absolute bottom-4">
+      <footer className="flex gap-6 flex-wrap items-center justify-center fixed bottom-4 p-1 bg-black/80 rounded-xl">
         <Drawer>
         <DrawerTrigger asChild>
           <span
@@ -88,14 +97,14 @@ export default function Home() {
               width={16}
               height={16}
             />
-            Terms of Service
+            <span className='hidden md:inline'>Terms of Service</span>
           </span>
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
             <DrawerTitle className='text-xl'>Terms of Service and Privacy Policy</DrawerTitle>
           </DrawerHeader>
-            <ScrollArea className="h-64 w-96 rounded-md" onScroll={e => e.stopPropagation()}>
+            <ScrollArea className="h-64 w-96 sm:w-screen rounded-md px-2 text-sm" onMouseDown={e => e.stopPropagation()} onScroll={e => e.stopPropagation()}>
               <Terms/>
             </ScrollArea>
           <DrawerFooter>
@@ -116,7 +125,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Docs
+          <span className='hidden md:inline'>Docs</span>
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
@@ -129,7 +138,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Twitter
+          <span className='hidden md:inline'>Twitter</span>
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
@@ -142,7 +151,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Discord
+          <span className='hidden md:inline'>Discord</span>
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
@@ -154,7 +163,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Github
+          <span className='hidden md:inline'>Github</span>
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
@@ -166,7 +175,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Telegram
+          <span className='hidden md:inline'>Telegram</span>
         </a>
         
 
