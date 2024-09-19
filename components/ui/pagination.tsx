@@ -136,7 +136,7 @@ const PaginationDVN = ({className }: React.ComponentProps<"div">) => (
 const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center'} >
     <span>Omni X NFT Launchpad is designed to streamline the process of launching NFT collections across multiple blockchains. Our launchpad enables creators to focus solely on their art and ideas, while we handle development and community support. With the power of multiple chains, creators can leverage the advantages of each blockchain and tap into an expanded community.</span>
-    <Image src={ONFTPNG} height={420} width={420} className='my-2' alt='Onft Graphic'/>
+    <Image src={ONFTPNG} height={280} width={420} className='my-2' alt='Onft Graphic'/>
     <Button> MINT <ArrowTopRightIcon/></Button>
   </div>
 )
