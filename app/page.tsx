@@ -93,8 +93,8 @@ export default function Home() {
           >
             <FileTextIcon
               aria-hidden
-              width={16}
-              height={16}
+              width={20}
+              height={20}
             />
             <span className='hidden md:inline'>Terms of Service</span>
           </span>
@@ -121,8 +121,8 @@ export default function Home() {
         >
           <ListBulletIcon
             aria-hidden
-            width={16}
-            height={16}
+            width={20}
+            height={20}
           />
           <span className='hidden md:inline'>Docs</span>
         </a>
@@ -134,8 +134,8 @@ export default function Home() {
         >
           <TwitterLogoIcon
             aria-hidden
-            width={16}
-            height={16}
+            width={20}
+            height={20}
           />
           <span className='hidden md:inline'>Twitter</span>
         </a>
@@ -147,8 +147,8 @@ export default function Home() {
         >
           <DiscordLogoIcon
             aria-hidden
-            width={16}
-            height={16}
+            width={20}
+            height={20}
           />
           <span className='hidden md:inline'>Discord</span>
         </a>
@@ -159,8 +159,8 @@ export default function Home() {
           rel="noopener noreferrer"
         >
           <GitHubLogoIcon
-            width={16}
-            height={16}
+            width={20}
+            height={20}
           />
           <span className='hidden md:inline'>Github</span>
         </a>
@@ -171,8 +171,8 @@ export default function Home() {
           rel="noopener noreferrer"
         >
           <PaperPlaneIcon
-            width={16}
-            height={16}
+            width={20}
+            height={20}
           />
           <span className='hidden md:inline'>Telegram</span>
         </a>
