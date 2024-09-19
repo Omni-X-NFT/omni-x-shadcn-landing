@@ -34,7 +34,7 @@ export default function Home() {
   const PaginationResult = useMemo(() => {
     switch(paginationType) {
       case 'about':
-        return <PaginationAbout/>
+        return <PaginationAbout onButtonClick={() => setPaginationType('send')}/>
       case 'send':
         return <PaginationSend/>
       case 'dvn':
@@ -42,7 +42,7 @@ export default function Home() {
       case 'onfts':
         return <PaginationONFTs/>
       case 'arena':
-        return <PaginationArena/>
+        return <PaginationArena onButtonClick={() => setPaginationType('about')}/>
     }
   }, [paginationType])
 
