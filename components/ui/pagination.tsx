@@ -116,15 +116,15 @@ interface PaginationAboutProps extends React.ComponentProps<'div'> {
 
 const PaginationAbout: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <span className='my-2'>Omni X is the first natively omnichain NFT launchpad and ecosystem of interoperability solutions powered by LayerZero. As the world of digital collectibles and onchain worlds continues to evolve, we believe it&apos;s essential to offer a user-friendly platform for interacting with them anywhere, at once.</span>
-    <Image src={RoadmapPNG} height={600} width={1000} className='my-4' alt='Omni X Roadmap'></Image>
+    <div className='mb-2'>Omni X is the first natively omnichain NFT launchpad and ecosystem of interoperability solutions powered by LayerZero. As the world of digital collectibles and onchain worlds continues to evolve, we believe it&apos;s essential to offer a user-friendly platform for interacting with them anywhere, at once.</div>
+    <Image src={RoadmapPNG} height={600} width={1000} className='my-2 mb-3' alt='Omni X Roadmap'></Image>
     <Button onClick={onButtonClick}> EXPLORE <ArrowTopRightIcon/></Button>
   </div>
 )
 
 const PaginationSend = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <span className='my-2'>Omni X Send is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</span>
+    <div className='mb-2'>Omni X Send is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</div>
     <Image src={MultisenderPNG} className='mt-[-3rem] mb-[-2rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
     <a href='https://send.omni-x.io/' target='blank _noref'><Button> SEND <ArrowTopRightIcon/></Button></a>
   </div>
@@ -132,22 +132,22 @@ const PaginationSend = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationDVN = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <span className='my-2'>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, which in turn decreases the end fees for the users. Click the button below to get started.</span>
+    <div className='mb-2'>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, which in turn decreases the end fees for the users. Click the button below to get started.</div>
     <a href='https://docs.omni-x.io/omni-x/omnichain-infrastructure/omni-x-dvn' target='blank _noref'><Button> BUILD <ArrowTopRightIcon/></Button></a>
   </div>
 )
 
 const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <span className='my-2'> Omni X is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate how to bridge ONFTs, to releasing open editions that have taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. And we do our best to share whatever rewards we get with our community! Join 3500+ holders by minting one of Omni Elements, our main PFP collection powered by a gasless mint on Polygon and BNB chains (sold out on Arbitrum, Ethereum and Moonbeam). </span>
-    <Image src={ONFTPNG} height={280} width={420} className='my-2' alt='Onft Graphic'/>
+    <div className='mb-2'> Omni X is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate how to bridge ONFTs, to releasing open editions that have taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. And we do our best to share whatever rewards we get with our community! Join 3500+ holders by minting one of Omni Elements, our main PFP collection powered by a gasless mint on Polygon and BNB chains (sold out on Arbitrum, Ethereum and Moonbeam). </div>
+    <Image src={ONFTPNG} height={280} width={420} className='my-1' alt='Onft Graphic'/>
     <a href='https://elements.omni-x.io/' target='blank _noref'><Button> MINT <ArrowTopRightIcon/></Button></a>
   </div>
 )
 
 const PaginationArena: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
   <div className={className + ' flex flex-col items-center mb-2'}>
-    <span className='my-2'> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ$OMNIX ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</span>
+    <div className='mb-2'> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ$OMNIX ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</div>
     <Button onClick={onButtonClick}> ᐃᑎᓐᓂ <ArrowTopRightIcon/></Button>
   </div>
 )
