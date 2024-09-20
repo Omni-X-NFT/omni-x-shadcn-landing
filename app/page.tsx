@@ -51,9 +51,9 @@ export default function Home() {
       <Image
             aria-hidden
             src={logoSVG}
-            alt="Omni X icon"
-            width={40}
-            height={40}
+            alt="Omni X Logo"
+            width={84}
+            height={84}
             className='fixed left-12 top-6 cursor-pointer hidden sm:block'
             onClick={() => {setPaginationType('about')}}
           />
@@ -78,14 +78,14 @@ export default function Home() {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <div className="flex bg-black/75 items-center flex-col border-[#52525B] border rounded-6 px-4 py-2">
-          <h2 className='text-[#52525B] py-1'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
-          <div className='my-[-1] flex flex-col'>
+        <div className="flex bg-black/75 items-center flex-col border-[#52525B] border rounded-6 px-4">
+          <h2 className='mt-2 p-0'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
+          <div className='mt-2 p-0 flex flex-col'>
             {PaginationResult}
           </div>
         </div>
       </main>
-      <footer className="flex gap-6 flex-wrap items-center justify-center fixed bottom-4 p-1 bg-black/80 rounded-xl">
+      <footer className="flex gap-6 flex-wrap items-center justify-center fixed bottom-4 py-1 px-3 bg-black/80 rounded-xl">
         <Drawer>
         <DrawerTrigger asChild>
           <span
@@ -100,13 +100,13 @@ export default function Home() {
           </span>
         </DrawerTrigger>
         <DrawerContent>
-          <DrawerHeader>
+          <DrawerHeader className='my-2'>
             <DrawerTitle className='text-xl'>Terms of Service and Privacy Policy</DrawerTitle>
           </DrawerHeader>
             <ScrollArea className="h-64 w-96 sm:w-screen rounded-md px-2 text-sm" onMouseDown={e => e.stopPropagation()} onScroll={e => e.stopPropagation()}>
               <Terms/>
             </ScrollArea>
-          <DrawerFooter>
+          <DrawerFooter className='my-2'>
             <DrawerClose>
               <Button variant={'secondary'}>Close</Button>
             </DrawerClose>

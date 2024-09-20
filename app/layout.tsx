@@ -16,9 +16,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} antialiased`}
+        className={`${inter.className} my-2 antialiased`}
       >
-        <div className='fixed h-screen w-screen -z-10 bg-center bg-cover bg-no-repeat bg-default-background blur-md'></div>
+        <div className='fixed h-screen w-screen my-2 -z-10 bg-center bg-cover bg-no-repeat bg-default-background blur-md'></div>
         {children}
       </body>
     </html>
