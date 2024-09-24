@@ -146,10 +146,10 @@ const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
   </div>
 )
 
-const PaginationArena: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
+const PaginationToken: React.FC<PaginationAboutProps> = ({ className}) => (
   <div className={className + ' flex flex-col items-center mb-2'}>
-    <div className='mb-2'> ᓱᕐᑲᓂᒃ ᑕᐦᑎᒥᕐᕋᐃᓂᖅ ᓯᑭᕐᑕᒃ ᐱᑎᔪᕐᑲᑦ ᓯᐃᑲᕆᔭᑦ ᒪᑎᑦ ᑲᑕᔭᓐᓇᐃᓂᑎᒋᑦ ᓇᐃᓂᑕᒃ ᒪᓕᑦᑎᑯᑦ ᐱᕐᓯᑲᓗᒍᖅ. ᕐᐊᑕᐃᑎᑕᐃᔨᐤ ᑕᑕᓂᐃᑦ ᕕᐃᕐᐅᕕᓂᑎᖅ ᑲᑕᐃᔨᑦ ᐱᓇᐊᐃᔨᓂᑦ. ᑲᒪᑎᒃ ᕐᑕᐃᔨᒥᒻᒪᕆᔭᑦ ᓱᒃ ᑕᐦᑎᒥᕋᐃᑎᓐᓂᖅ, ᐱᔨᑦᔭᐃᔨᑦ ᐊᔨᓂᑦ$OMNIX ᓇᒪᑕᐅᓂᖅ ᐱᑎᔪᑦ. ᑕᐃᔨᑎᓐᓂᑎᓂᖅ ᑲᐅᐸᕈᑎᑦ ᑲᑕᐃᔨᒪᑎᒋᑦ ᕐᓂᓂᐊᕐᑕᑦ ᑭᓂᓂᓯᑦ ᐊᑭᑦ ᑲᑎᒪᐃᑎᓐᓇᖅ ᐃᒪᑎᑦ ᐅᓂᑦ. ᐊᔨᑦ ᑕᑕᐅᑕᐃᑦ ᐱᕐᒥᐅᕐᑲᓇᖅ ᑕᑕᒻᒪᖅ, ᐱᕐᒥᐅᕐᑲᓂᑦ ᐊᔨᓇᐅᑎᓂᐊᕆᐊᓪᓚᕐᑲᑦ ᕐᑕᓄᓯᑦ.</div>
-    <Button onClick={onButtonClick}> ᐃᑎᓐᓂ <ArrowTopRightIcon/></Button>
+    <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. Omni X ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new on-chain experiences will treat the token as a core part of their design. Omni X Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
+    <a href='https://elements.omni-x.io/' target='blank _noref'><Button> TRADE <ArrowTopRightIcon/></Button></a>
   </div>
 )
 
@@ -162,7 +162,7 @@ export {
   PaginationNext,
   PaginationPrevious,
   PaginationAbout,
-  PaginationArena,
+  PaginationToken,
   PaginationDVN,
   PaginationSend,
   PaginationONFTs

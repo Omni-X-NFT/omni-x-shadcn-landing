@@ -7,7 +7,7 @@ import {
   PaginationItem,
   PaginationLink,
   PaginationAbout,
-  PaginationArena,
+  PaginationToken,
   PaginationSend,
   PaginationDVN,
   PaginationONFTs
@@ -41,8 +41,8 @@ export default function Home() {
         return <PaginationDVN/>
       case 'onfts':
         return <PaginationONFTs/>
-      case 'arena':
-        return <PaginationArena onButtonClick={() => setPaginationType('about')}/>
+      case 'token':
+        return <PaginationToken/>
     }
   }, [paginationType])
 
@@ -74,12 +74,12 @@ export default function Home() {
               <PaginationLink href="#" onClick={() => setPaginationType('dvn')} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
             </PaginationItem>
             <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('arena')} isActive={paginationType === 'arena'}>ᓂᐲᕐᑕᐦ</PaginationLink>
+              <PaginationLink href="#" onClick={() => setPaginationType('token')} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
         <div className="flex bg-black/75 items-center flex-col border-[#52525B] border rounded-6 px-4">
-          <h2 className='mt-2 p-0'>{paginationType === 'arena' ? 'ᓂᐲᕐᑕᐦ' : paginationType.toUpperCase()}</h2>
+          <h2 className='mt-2 p-0'>{paginationType.toUpperCase()}</h2>
           <div className='mt-2 p-0 flex flex-col'>
             {PaginationResult}
           </div>
