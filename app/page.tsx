@@ -73,7 +73,7 @@ export default function Home() {
             <PaginationItem>
               <PaginationLink href="#" onClick={() => setPaginationType('dvn')} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
             </PaginationItem>
-            <PaginationItem>
+            <PaginationItem className='legendary-card'>
               <PaginationLink href="#" onClick={() => setPaginationType('token')} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
             </PaginationItem>
           </PaginationContent>
