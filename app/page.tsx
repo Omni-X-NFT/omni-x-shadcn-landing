@@ -141,7 +141,7 @@ export default function Home() {
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://discord.gg/omni-x-836656795736473600"
+          href="https://discord.gg/omnix"
           target="_blank"
           rel="noopener noreferrer"
         >
