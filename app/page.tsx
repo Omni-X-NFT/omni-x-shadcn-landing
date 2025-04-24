@@ -1,6 +1,7 @@
 'use client'
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from "next/image";
+import { useRouter, usePathname } from 'next/navigation';
 import {
   Pagination,
   PaginationContent,
@@ -31,8 +32,24 @@ import { cn } from '@/lib/utils'
 
 
 export default function Home() {
-  const [paginationType, setPaginationType] = useState('about')
-  const [showHeader, setShowHeader] = useState(true);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const initialPaginationType = pathname === '/brandkit' ? 'branding' : 'about';
+  const initialShowHeader = pathname !== '/brandkit';
+
+  const [paginationType, setPaginationType] = useState(initialPaginationType);
+  const [showHeader, setShowHeader] = useState(initialShowHeader);
+
+  useEffect(() => {
+    if (pathname === '/brandkit' && paginationType !== 'branding') {
+      setPaginationType('branding');
+      setShowHeader(false);
+    } else if (pathname === '/' && paginationType === 'branding') {
+      setPaginationType('about'); 
+      setShowHeader(true);
+    }
+  }, [pathname, paginationType]);
 
   const PaginationResult = useMemo(() => {
     switch(paginationType) {
@@ -60,7 +77,7 @@ export default function Home() {
             width={84}
             height={84}
             className='fixed left-12 top-6 cursor-pointer hidden sm:block'
-            onClick={() => {setPaginationType('about'); setShowHeader(true);}}
+            onClick={() => { router.push('/'); }}
           />
       <main className={cn(
         "flex flex-col relative gap-8 items-center justify-start w-full",
@@ -73,19 +90,19 @@ export default function Home() {
           <Pagination>
             <PaginationContent className='flex flex-wrap'>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('about'); setShowHeader(true); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
+                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('send'); setShowHeader(true); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
+                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); setShowHeader(true); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
+                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('dvn'); setShowHeader(true); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
+                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
               </PaginationItem>
               <PaginationItem className='legendary-card'>
-                <PaginationLink href="#" onClick={() => { setPaginationType('token'); setShowHeader(true); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
+                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
               </PaginationItem>
             </PaginationContent>
           </Pagination>
@@ -146,7 +163,7 @@ export default function Home() {
         </a>
         <span
           className="flex items-center gap-2 hover:underline hover:underline-offset-4 cursor-pointer"
-          onClick={() => { setPaginationType('branding'); setShowHeader(false); }}
+          onClick={() => { router.push('/brandkit'); }}
         >
           <ImageIcon
             aria-hidden
