@@ -12,7 +12,8 @@ import {
   PaginationSend,
   PaginationDVN,
   PaginationONFTs,
-  PaginationBranding
+  PaginationBranding,
+  PaginationOxiBranding
 } from "@/components/ui/pagination"
 import {
   Drawer,
@@ -40,6 +41,7 @@ export default function Home() {
 
   const [paginationType, setPaginationType] = useState(initialPaginationType);
   const [showHeader, setShowHeader] = useState(initialShowHeader);
+  const [brandingKitTab, setBrandingKitTab] = useState<'omniX' | 'oxi'>('omniX');
 
   useEffect(() => {
     if (pathname === '/brandkit' && paginationType !== 'branding') {
@@ -64,9 +66,14 @@ export default function Home() {
       case 'token':
         return <PaginationToken/>
       case 'branding':
-        return <PaginationBranding/>
+        if (brandingKitTab === 'omniX') {
+          return <PaginationBranding/>;
+        } else if (brandingKitTab === 'oxi') {
+          return <PaginationOxiBranding />;
+        }
+        return null;
     }
-  }, [paginationType])
+  }, [paginationType, brandingKitTab])
 
   return (
     <div className="flex flex-col items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-16 font-[family-name:var(--font-geist-sans)]">
@@ -86,7 +93,7 @@ export default function Home() {
         {paginationType !== 'branding' && (
           <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
         )}
-        {showHeader && (
+        {showHeader && paginationType !== 'branding' && (
           <Pagination>
             <PaginationContent className='flex flex-wrap'>
               <PaginationItem>
@@ -103,6 +110,18 @@ export default function Home() {
               </PaginationItem>
               <PaginationItem className='legendary-card'>
                 <PaginationLink href="#" onClick={() => { setPaginationType('token'); router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        )}
+        {paginationType === 'branding' && (
+          <Pagination>
+            <PaginationContent className='flex flex-wrap'>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={(e) => { e.preventDefault(); setBrandingKitTab('omniX'); }} isActive={brandingKitTab === 'omniX'}>OMNI X</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={(e) => { e.preventDefault(); setBrandingKitTab('oxi'); }} isActive={brandingKitTab === 'oxi'}>OXI</PaginationLink>
               </PaginationItem>
             </PaginationContent>
           </Pagination>

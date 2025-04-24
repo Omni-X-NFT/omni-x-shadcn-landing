@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { ImageIcon } from '@radix-ui/react-icons'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -217,6 +218,24 @@ const brandAssets: BrandAsset[] = [
   },
 ];
 
+// Define Oxi brand assets
+const oxiBrandAssets: BrandAsset[] = [
+  {
+    previewUrl: "/placeholder.svg", // Placeholder
+    name: "Oxi Logo - Sample 1",
+    svgUrl: "/placeholder.svg", // Placeholder
+    pngUrl: "/placeholder.png", // Placeholder
+    notes: "Sample Oxi asset 1. Replace with real data.",
+  },
+  {
+    previewUrl: "/placeholder.svg", // Placeholder
+    name: "Oxi Icon - Sample 2",
+    svgUrl: "/placeholder.svg", // Placeholder
+    pngUrl: "/placeholder.png", // Placeholder
+    notes: "Sample Oxi asset 2. Replace with real data.",
+  },
+];
+
 const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
   <div className={cn("flex flex-col items-center mb-2 w-full", className)}>
     <Table>
@@ -259,6 +278,52 @@ const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
   </div>
 );
 
+// New component for Oxi Branding
+const PaginationOxiBranding = ({ className }: React.ComponentProps<"div">) => (
+  <div className={cn("flex flex-col items-center mb-2 w-full", className)}>
+    <Table>
+      <TableCaption>Official Oxi Brand Assets</TableCaption>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-[100px] text-center text-white">Preview</TableHead>
+          <TableHead className="text-center text-white">Name</TableHead>
+          <TableHead className="text-center text-white">SVG</TableHead>
+          <TableHead className="text-center text-white">PNG</TableHead>
+          <TableHead className="text-center text-white">Notes</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {oxiBrandAssets.map((asset) => (
+          <TableRow key={asset.name} className="hover:bg-transparent">
+            <TableCell>
+              {/* Using generic icon until previews are available */}
+              <div className="w-[60px] h-[60px] flex items-center justify-center bg-muted rounded mx-auto p-1">
+                <ImageIcon className="h-6 w-6 text-muted-foreground" />
+              </div>
+            </TableCell>
+            <TableCell className="font-medium">{asset.name}</TableCell>
+            <TableCell>
+              <a href={asset.svgUrl} download title={`Download ${asset.name} SVG`}>
+                <Button variant="outline" size="icon" disabled>
+                  <DownloadIcon className="h-4 w-4" />
+                </Button>
+              </a>
+            </TableCell>
+            <TableCell>
+              <a href={asset.pngUrl} download title={`Download ${asset.name} PNG`}>
+                <Button variant="outline" size="icon" disabled>
+                  <DownloadIcon className="h-4 w-4" />
+                </Button>
+              </a>
+            </TableCell>
+            <TableCell className="text-right">{asset.notes}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </div>
+);
+
 export {
   Pagination,
   PaginationContent,
@@ -272,5 +337,6 @@ export {
   PaginationDVN,
   PaginationSend,
   PaginationONFTs,
-  PaginationBranding
+  PaginationBranding,
+  PaginationOxiBranding
 }
