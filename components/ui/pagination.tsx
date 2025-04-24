@@ -160,6 +160,11 @@ const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
 const PaginationToken: React.FC<PaginationAboutProps> = ({ className}) => (
   <div className={className + ' flex flex-col items-center mb-2'}>
     <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. Omni X ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new on-chain experiences will treat the token as a core part of their design. Omni X Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
+    <iframe id="dexscreener-widget"
+        title="DexScreener Trading Chart"
+        width="500" height="400"
+        className="my-4"
+        src="https://dexscreener.com/hyperliquid/0x8355a9369ddc9b33c70201b3f193bcfd?embed=1&theme=light&info=0&trades=0"></iframe>
     <a href='https://app.hyperliquid.xyz/trade/0x216a1428334ac9e908e76a02a1812416' target='blank _noref'><Button> TRADE <ArrowTopRightIcon/></Button></a>
   </div>
 )

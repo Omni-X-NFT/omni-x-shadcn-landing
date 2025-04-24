@@ -102,14 +102,14 @@ export default function Home() {
               <PaginationItem>
                 <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
               </PaginationItem>
+              <PaginationItem className='legendary-card'>
+                <PaginationLink href="#" onClick={() => { setPaginationType('token'); router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
+              </PaginationItem>
               <PaginationItem>
                 <PaginationLink href="#" onClick={() => { setPaginationType('send'); router.push('/'); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
               </PaginationItem>
               <PaginationItem>
                 <PaginationLink href="#" onClick={() => { setPaginationType('dvn'); router.push('/'); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
-              </PaginationItem>
-              <PaginationItem className='legendary-card'>
-                <PaginationLink href="#" onClick={() => { setPaginationType('token'); router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
               </PaginationItem>
             </PaginationContent>
           </Pagination>
