@@ -54,7 +54,7 @@ export default function Home() {
   const PaginationResult = useMemo(() => {
     switch(paginationType) {
       case 'about':
-        return <PaginationAbout onButtonClick={() => { setPaginationType('send'); setShowHeader(true); }}/>
+        return <PaginationAbout onButtonClick={() => { setPaginationType('onfts'); setShowHeader(true); }}/>
       case 'send':
         return <PaginationSend/>
       case 'dvn':
@@ -90,19 +90,19 @@ export default function Home() {
           <Pagination>
             <PaginationContent className='flex flex-wrap'>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('about'); router.push('/'); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('send'); router.push('/'); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('dvn'); router.push('/'); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
               </PaginationItem>
               <PaginationItem className='legendary-card'>
-                <PaginationLink href="#" onClick={() => { router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('token'); router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
               </PaginationItem>
             </PaginationContent>
           </Pagination>
