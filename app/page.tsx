@@ -10,7 +10,8 @@ import {
   PaginationToken,
   PaginationSend,
   PaginationDVN,
-  PaginationONFTs
+  PaginationONFTs,
+  PaginationBranding
 } from "@/components/ui/pagination"
 import {
   Drawer,
@@ -22,19 +23,21 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import logoSVG from './logo.svg'
-import { DiscordLogoIcon, TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon } from '@radix-ui/react-icons';
+import { DiscordLogoIcon, TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon, ImageIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Terms from '@/components/ui/terms'
+import { cn } from '@/lib/utils'
 
 
 export default function Home() {
   const [paginationType, setPaginationType] = useState('about')
+  const [showHeader, setShowHeader] = useState(true);
 
   const PaginationResult = useMemo(() => {
     switch(paginationType) {
       case 'about':
-        return <PaginationAbout onButtonClick={() => setPaginationType('send')}/>
+        return <PaginationAbout onButtonClick={() => { setPaginationType('send'); setShowHeader(true); }}/>
       case 'send':
         return <PaginationSend/>
       case 'dvn':
@@ -43,6 +46,8 @@ export default function Home() {
         return <PaginationONFTs/>
       case 'token':
         return <PaginationToken/>
+      case 'branding':
+        return <PaginationBranding/>
     }
   }, [paginationType])
 
@@ -55,32 +60,45 @@ export default function Home() {
             width={84}
             height={84}
             className='fixed left-12 top-6 cursor-pointer hidden sm:block'
-            onClick={() => {setPaginationType('about')}}
+            onClick={() => {setPaginationType('about'); setShowHeader(true);}}
           />
-      <main className="flex flex-col relative gap-8 items-center justify-start w-full max-w-lg">  
-        <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
-        <Pagination>
-          <PaginationContent className='flex flex-wrap'>
-            <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('about')} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('send')} isActive={paginationType === 'send'}>SEND</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('onfts')} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="#" onClick={() => setPaginationType('dvn')} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
-            </PaginationItem>
-            <PaginationItem className='legendary-card'>
-              <PaginationLink href="#" onClick={() => setPaginationType('token')} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
-        <div className="flex bg-black/75 items-center flex-col border-[#52525B] border rounded-6 px-4">
-          <h2 className='mt-2 p-0'>{paginationType.toUpperCase()}</h2>
-          <div className='mt-2 p-0 flex flex-col'>
+      <main className={cn(
+        "flex flex-col relative gap-8 items-center justify-start w-full",
+        paginationType !== 'branding' && "max-w-lg"
+      )}>
+        {paginationType !== 'branding' && (
+          <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
+        )}
+        {showHeader && (
+          <Pagination>
+            <PaginationContent className='flex flex-wrap'>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={() => { setPaginationType('about'); setShowHeader(true); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={() => { setPaginationType('send'); setShowHeader(true); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); setShowHeader(true); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#" onClick={() => { setPaginationType('dvn'); setShowHeader(true); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
+              </PaginationItem>
+              <PaginationItem className='legendary-card'>
+                <PaginationLink href="#" onClick={() => { setPaginationType('token'); setShowHeader(true); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        )}
+        <div className={cn(
+          "flex items-center flex-col",
+          paginationType !== 'branding' && "bg-black/75 border-[#52525B] border rounded-6 px-4",
+          paginationType === 'branding' && "w-full max-w-4xl"
+        )}>
+          {paginationType !== 'branding' && (
+             <h2 className='mt-2 p-0'>{paginationType.toUpperCase()}</h2>
+          )}
+          <div className='mt-2 p-0 flex flex-col w-full'>
             {PaginationResult}
           </div>
         </div>
@@ -126,6 +144,17 @@ export default function Home() {
           />
           <span className='hidden md:inline'>Docs</span>
         </a>
+        <span
+          className="flex items-center gap-2 hover:underline hover:underline-offset-4 cursor-pointer"
+          onClick={() => { setPaginationType('branding'); setShowHeader(false); }}
+        >
+          <ImageIcon
+            aria-hidden
+            width={20}
+            height={20}
+          />
+          <span className='hidden md:inline'>Branding kit</span>
+        </span>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://twitter.com/omnix_nft"

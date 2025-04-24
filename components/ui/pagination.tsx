@@ -7,6 +7,16 @@ import ONFTPNG from '../../app/omnichain-nft.png'
 import MultisenderPNG from '../../app/multisender.png'
 import RoadmapPNG from '../../app/roadmap.png'
 import { ArrowTopRightIcon } from '@radix-ui/react-icons'
+import { DownloadIcon } from 'lucide-react'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -153,6 +163,102 @@ const PaginationToken: React.FC<PaginationAboutProps> = ({ className}) => (
   </div>
 )
 
+type BrandAsset = {
+  previewUrl: string;
+  name: string;
+  svgUrl: string;
+  pngUrl: string;
+  notes: string;
+};
+
+// Updated asset data based on files in /public
+const brandAssets: BrandAsset[] = [
+  {
+    previewUrl: "/omnix-color-full-d.svg",
+    name: "Omni X Logo - Color Full",
+    svgUrl: "/omnix-color-full-d.svg",
+    pngUrl: "/omnix-color-full-d.png",
+    notes: "Primary logo. Use on dark backgrounds.",
+  },
+  {
+    previewUrl: "/omnix-black-full-d.svg",
+    name: "Omni X Logo - Black Full",
+    svgUrl: "/omnix-black-full-d.svg",
+    pngUrl: "/omnix-black-full-d.png",
+    notes: "Use on light backgrounds.",
+  },
+  {
+    previewUrl: "/omnix-white-full-d.svg",
+    name: "Omni X Logo - White Full",
+    svgUrl: "/omnix-white-full-d.svg",
+    pngUrl: "/omnix-white-full-d.png",
+    notes: "Monochrome version.",
+  },
+  {
+    previewUrl: "/omnix-color-small-d.svg",
+    name: "Omni X Icon - Color",
+    svgUrl: "/omnix-color-small-d.svg",
+    pngUrl: "/omnix-color-small-d.png",
+    notes: "Icon/favicon. Use on dark backgrounds.",
+  },
+  {
+    previewUrl: "/omnix-black-small-d.svg",
+    name: "Omni X Icon - Black",
+    svgUrl: "/omnix-black-small-d.svg",
+    pngUrl: "/omnix-black-small-d.png",
+    notes: "Icon/favicon. Use on light backgrounds.",
+  },
+  {
+    previewUrl: "/omnix-white-small-d.svg",
+    name: "Omni X Icon - White",
+    svgUrl: "/omnix-white-small-d.svg",
+    pngUrl: "/omnix-white-small-d.png",
+    notes: "Monochrome icon/favicon.",
+  },
+];
+
+const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
+  <div className={cn("flex flex-col items-center mb-2 w-full", className)}>
+    <Table>
+      <TableCaption>Official Omni X Brand Assets</TableCaption>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-[100px] text-center text-white">Preview</TableHead>
+          <TableHead className="text-center text-white">Name</TableHead>
+          <TableHead className="text-center text-white">SVG</TableHead>
+          <TableHead className="text-center text-white">PNG</TableHead>
+          <TableHead className="text-center text-white">Notes</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {brandAssets.map((asset) => (
+          <TableRow key={asset.name} className="hover:bg-transparent">
+            <TableCell>
+              <Image src={asset.previewUrl} alt={`${asset.name} preview`} width={60} height={60} className="p-1 rounded mx-auto" />
+            </TableCell>
+            <TableCell className="font-medium">{asset.name}</TableCell>
+            <TableCell>
+              <a href={asset.svgUrl} download title={`Download ${asset.name} SVG`}>
+                <Button variant="outline" size="icon">
+                  <DownloadIcon className="h-4 w-4" />
+                </Button>
+              </a>
+            </TableCell>
+            <TableCell>
+              <a href={asset.pngUrl} download title={`Download ${asset.name} PNG`}>
+                <Button variant="outline" size="icon">
+                  <DownloadIcon className="h-4 w-4" />
+                </Button>
+              </a>
+            </TableCell>
+            <TableCell className="text-right">{asset.notes}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </div>
+);
+
 export {
   Pagination,
   PaginationContent,
@@ -165,5 +271,6 @@ export {
   PaginationToken,
   PaginationDVN,
   PaginationSend,
-  PaginationONFTs
+  PaginationONFTs,
+  PaginationBranding
 }
