@@ -17,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { ImageIcon } from '@radix-ui/react-icons'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -226,19 +225,12 @@ const brandAssets: BrandAsset[] = [
 // Define Oxi brand assets
 const oxiBrandAssets: BrandAsset[] = [
   {
-    previewUrl: "/placeholder.svg", // Placeholder
-    name: "Oxi Logo - Sample 1",
-    svgUrl: "/placeholder.svg", // Placeholder
-    pngUrl: "/placeholder.png", // Placeholder
-    notes: "Sample Oxi asset 1. Replace with real data.",
-  },
-  {
-    previewUrl: "/placeholder.svg", // Placeholder
-    name: "Oxi Icon - Sample 2",
-    svgUrl: "/placeholder.svg", // Placeholder
-    pngUrl: "/placeholder.png", // Placeholder
-    notes: "Sample Oxi asset 2. Replace with real data.",
-  },
+    previewUrl: "/oxi-logo.svg", // Placeholder
+    name: "Oxi Logo",
+    svgUrl: "/oxi-logo.svg", // Placeholder
+    pngUrl: "/oxi-logo.png", // Placeholder
+    notes: "Oxi logo",
+  }
 ];
 
 const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
@@ -248,10 +240,10 @@ const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className="w-[100px] text-center text-white">Preview</TableHead>
-          <TableHead className="text-center text-white">Name</TableHead>
-          <TableHead className="text-center text-white">SVG</TableHead>
-          <TableHead className="text-center text-white">PNG</TableHead>
-          <TableHead className="text-center text-white">Notes</TableHead>
+          <TableHead className="w-[200px] text-center text-white">Name</TableHead>
+          <TableHead className="w-[80px] text-center text-white">SVG</TableHead>
+          <TableHead className="w-[80px] text-center text-white">PNG</TableHead>
+          <TableHead className="w-[250px] text-right text-white">Notes</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -291,32 +283,29 @@ const PaginationOxiBranding = ({ className }: React.ComponentProps<"div">) => (
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className="w-[100px] text-center text-white">Preview</TableHead>
-          <TableHead className="text-center text-white">Name</TableHead>
-          <TableHead className="text-center text-white">SVG</TableHead>
-          <TableHead className="text-center text-white">PNG</TableHead>
-          <TableHead className="text-center text-white">Notes</TableHead>
+          <TableHead className="w-[200px] text-center text-white">Name</TableHead>
+          <TableHead className="w-[80px] text-center text-white">SVG</TableHead>
+          <TableHead className="w-[80px] text-center text-white">PNG</TableHead>
+          <TableHead className="w-[250px] text-right text-white">Notes</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {oxiBrandAssets.map((asset) => (
           <TableRow key={asset.name} className="hover:bg-transparent">
             <TableCell>
-              {/* Using generic icon until previews are available */}
-              <div className="w-[60px] h-[60px] flex items-center justify-center bg-muted rounded mx-auto p-1">
-                <ImageIcon className="h-6 w-6 text-muted-foreground" />
-              </div>
+              <Image src={asset.previewUrl} alt={`${asset.name} preview`} width={60} height={60} className="p-1 rounded mx-auto" />
             </TableCell>
             <TableCell className="font-medium">{asset.name}</TableCell>
             <TableCell>
               <a href={asset.svgUrl} download title={`Download ${asset.name} SVG`}>
-                <Button variant="outline" size="icon" disabled>
+                <Button variant="outline" size="icon">
                   <DownloadIcon className="h-4 w-4" />
                 </Button>
               </a>
             </TableCell>
             <TableCell>
               <a href={asset.pngUrl} download title={`Download ${asset.name} PNG`}>
-                <Button variant="outline" size="icon" disabled>
+                <Button variant="outline" size="icon">
                   <DownloadIcon className="h-4 w-4" />
                 </Button>
               </a>
