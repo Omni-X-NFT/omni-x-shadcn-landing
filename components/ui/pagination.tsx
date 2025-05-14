@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { GachaAnimation } from './gacha-animation'
 
 const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
   <nav
@@ -133,7 +134,8 @@ const PaginationAbout: React.FC<PaginationAboutProps> = ({ className, onButtonCl
 
 const PaginationGacha = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'>Coming soon! Omni X Gacha is an innovative onchain gaming experience that combines NFTs, tokens, and cross-chain mechanics. Stay tuned for more information.</div>
+    <div className=''>Coming soon! OmniX Gachas are soulbond open editions that help you win big on HyperEVM. Most of the mint proceeds go back to ~1% of winning gachas via a fair VRF powered process. To experience gacha firsthand we highly reccomend to check out our pilot gacha with a $1-2 min deposit, and mint in $OMNIX, $HYPE or other currencies via partner integrations.</div>
+    <GachaAnimation />
     <Button disabled> PLAY <ArrowTopRightIcon/></Button>
   </div>
 )

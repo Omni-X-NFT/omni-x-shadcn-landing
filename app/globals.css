@@ -34,6 +34,19 @@ h3 {
   }
 }
 
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gacha-spin {
+  animation: spin 1s ease-in-out;
+}
+
 .legendary-card {
   border-radius: 6px;
   position: relative;
