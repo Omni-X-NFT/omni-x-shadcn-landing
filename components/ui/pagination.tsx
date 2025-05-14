@@ -148,9 +148,9 @@ const PaginationMore = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'> Omni X is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate how to bridge ONFTs, to releasing open editions that have taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. And we do our best to share whatever rewards we get with our community! Join 3500+ holders by minting one of <a href='https://mirror.xyz/omni-x.eth/gSTTQtaiPf8H1Q6ouYvoaeXi92lVpJ-AjRU_xp_806Y' target='blank' className='underline'>Omni Elements</a>, our main PFP collection powered by a gasless mint on Polygon and BNB chains (sold out on Arbitrum, Ethereum and Moonbeam). </div>
+    <div className='mb-2'> OmniX is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate ONFTs, to releasing open editions that had taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. Join the community of2.5k+ Omni Elements holders by securing a piece of our main omnichain PFP collection below!</div>
     <Image src={ONFTPNG} height={280} width={420} className='my-1' alt='Onft Graphic'/>
-    <a href='https://elements.omni-x.io/' target='blank _noref'><Button> BRIDGE <ArrowTopRightIcon/></Button></a>
+    <a href='https://opensea.io/collection/omni-elements-1' target='blank _noref'><Button> COLLECT <ArrowTopRightIcon/></Button></a>
   </div>
 )
 
