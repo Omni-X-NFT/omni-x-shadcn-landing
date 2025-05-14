@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils"
 import { Button, ButtonProps, buttonVariants } from "@/components/ui/button"
 import Image from 'next/image'
 import ONFTPNG from '../../app/omnichain-nft.png'
-import MultisenderPNG from '../../app/multisender.png'
 import RoadmapPNG from '../../app/roadmap.png'
 import { ArrowTopRightIcon } from '@radix-ui/react-icons'
 import { DownloadIcon } from 'lucide-react'
@@ -34,7 +33,7 @@ const PaginationContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn("flex flex-row items-center gap-[9px]", className)}
+    className={cn("flex flex-row items-center gap-[8px]", className)}
     {...props}
   />
 ))
@@ -126,21 +125,20 @@ interface PaginationAboutProps extends React.ComponentProps<'div'> {
 
 const PaginationAbout: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'>Omni X is the first natively omnichain NFT launchpad and ecosystem of interoperability solutions powered by LayerZero. As the world of digital collectibles and onchain worlds continues to evolve, we believe it&apos;s essential to offer a user-friendly platform for interacting with them anywhere, at once.</div>
+    <div className='mb-2'>OmniX is more than a NFT launchpad. We create positive-sum onchain experiences powered by a unified interoperability engine. Click Ready below to get started with our latest release on HyperEVM or explore more options around the website.</div>
     <Image src={RoadmapPNG} height={600} width={1000} className='my-2 mb-3' alt='Omni X Roadmap'></Image>
-    <Button onClick={onButtonClick}> EXPLORE <ArrowTopRightIcon/></Button>
+    <Button onClick={onButtonClick}> READY <ArrowTopRightIcon/></Button>
   </div>
 )
 
-const PaginationSend = ({className }: React.ComponentProps<"div">) => (
+const PaginationGacha = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'><a href='https://x.com/0xBoobavelli/status/1827095629924819081' target='blank' className='underline'>Omni X Send</a> is a free omnichain multisender tool that allows you to seamlessly top up gas on 40+ EVM compatible networks at once. Unlike its competitors, the protocol does not charge any extra fee, hidden or not, and utilizes Omni X DVN to power routes between 8+ most popular networks.</div>
-    <Image src={MultisenderPNG} className='mt-[-3rem] mb-[-2rem]' height={420} width={420} alt='Omni X Send Graphic'></Image>
-    <a href='https://send.omni-x.io/' target='blank _noref'><Button> SEND <ArrowTopRightIcon/></Button></a>
+    <div className='mb-2'>Coming soon! Omni X Gacha is an innovative onchain gaming experience that combines NFTs, tokens, and cross-chain mechanics. Stay tuned for more information.</div>
+    <Button disabled> PLAY <ArrowTopRightIcon/></Button>
   </div>
 )
 
-const PaginationDVN = ({className }: React.ComponentProps<"div">) => (
+const PaginationMore = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
     <div className='mb-2'>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, decrease the end fees for the users and make sure that a core piece of the infrastructure is owned and operated in-house.</div>
     <iframe src="https://dune.com/embeds/3982110/6710392/" className='mb-2 min-h-[360px]'/>
@@ -158,7 +156,7 @@ const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationToken: React.FC<PaginationAboutProps> = ({ className}) => (
   <div className={className + ' flex flex-col items-center mb-2'}>
-    <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. Omni X ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new on-chain experiences will treat the token as a core part of their design. Omni X Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
+    <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. Omni X ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new onchain experiences will treat the token as a core part of their design. Omni X Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
     <iframe id="dexscreener-widget"
         title="DexScreener Trading Chart"
         width="500" height="400"
@@ -327,10 +325,10 @@ export {
   PaginationNext,
   PaginationPrevious,
   PaginationAbout,
+  PaginationGacha,
   PaginationToken,
-  PaginationDVN,
-  PaginationSend,
   PaginationONFTs,
+  PaginationMore,
   PaginationBranding,
   PaginationOxiBranding
 }
