@@ -150,7 +150,7 @@ const PaginationMore = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'> OmniX is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate ONFTs, to releasing open editions that had taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. Join the community of2.5k+ Omni Elements holders by securing a piece of our main omnichain PFP collection below!</div>
+    <div className='mb-2'> OmniX is one of the largest omnichain NFT deployers in the LayerZero ecosystem. From being the first to demonstrate ONFTs, to releasing open editions that had taken L2s by storm, we have seen it all when it comes to launching a NFT collection on many chains at once. Join the community of 2.5k+ Omni Elements holders by securing a piece of our main omnichain PFP collection below!</div>
     <Image src={ONFTPNG} height={280} width={420} className='my-1' alt='Onft Graphic'/>
     <a href='https://opensea.io/collection/omni-elements-1' target='blank _noref'><Button> COLLECT <ArrowTopRightIcon/></Button></a>
   </div>
