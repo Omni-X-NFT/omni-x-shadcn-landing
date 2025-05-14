@@ -140,9 +140,9 @@ const PaginationGacha = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationMore = ({className }: React.ComponentProps<"div">) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
-    <div className='mb-2'>Omni X DVN validates arbitrary cross-chain messages between supported chains and powers all Omni X products built on top of LayerZero V2. It helps Omni X to capture value on the message passing level, decrease the end fees for the users and make sure that a core piece of the infrastructure is owned and operated in-house.</div>
+    <div className='mb-2'>OmniX runs infrastructure that quietly powers the user facing products. OmniX DVN validates cross-chain messages between HyperEVM, Ethereum and other chains and powers everything built on top of LayerZero V2. OmniX Send is a free multisender tool that lets you seamlessly top up gas on 40+ EVM compatible networks at once. Check out DVN stats below or click on the button to start bridging on OmniX Send now!</div>
     <iframe src="https://dune.com/embeds/3982110/6710392/" className='mb-2 min-h-[360px]'/>
-    <a href='https://docs.omni-x.io/omni-x/omnichain-infrastructure/omni-x-dvn' target='blank _noref'><Button> BUILD <ArrowTopRightIcon/></Button></a>
+    <a href='https://send.omni-x.io/' target='blank _noref'><Button> SEND <ArrowTopRightIcon/></Button></a>
   </div>
 )
 
