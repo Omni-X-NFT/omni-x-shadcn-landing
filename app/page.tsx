@@ -8,10 +8,10 @@ import {
   PaginationItem,
   PaginationLink,
   PaginationAbout,
+  PaginationGacha,
   PaginationToken,
-  PaginationSend,
-  PaginationDVN,
   PaginationONFTs,
+  PaginationMore,
   PaginationBranding,
   PaginationOxiBranding
 } from "@/components/ui/pagination"
@@ -56,15 +56,15 @@ export default function Home() {
   const PaginationResult = useMemo(() => {
     switch(paginationType) {
       case 'about':
-        return <PaginationAbout onButtonClick={() => { setPaginationType('onfts'); setShowHeader(true); }}/>
-      case 'send':
-        return <PaginationSend/>
-      case 'dvn':
-        return <PaginationDVN/>
-      case 'onfts':
-        return <PaginationONFTs/>
+        return <PaginationAbout onButtonClick={() => { setPaginationType('gacha'); setShowHeader(true); }}/>
+      case 'gacha':
+        return <PaginationGacha/>
       case 'token':
         return <PaginationToken/>
+      case 'onfts':
+        return <PaginationONFTs/>
+      case 'more':
+        return <PaginationMore/>
       case 'branding':
         if (brandingKitTab === 'omniX') {
           return <PaginationBranding/>;
@@ -91,7 +91,7 @@ export default function Home() {
         paginationType !== 'branding' && "max-w-lg"
       )}>
         {paginationType !== 'branding' && (
-          <div className="text-5xl text-[#FAFAFA] text-center">Explore Omni X</div>
+          <div className="text-5xl text-[#FAFAFA] text-center">Explore OmniX</div>
         )}
         {showHeader && paginationType !== 'branding' && (
           <Pagination>
@@ -100,16 +100,16 @@ export default function Home() {
                 <PaginationLink href="#" onClick={() => { setPaginationType('about'); router.push('/'); }} isActive={paginationType === 'about'}>ABOUT</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('gacha'); router.push('/'); }} isActive={paginationType === 'gacha'}>GACHA</PaginationLink>
               </PaginationItem>
               <PaginationItem className='legendary-card'>
                 <PaginationLink href="#" onClick={() => { setPaginationType('token'); router.push('/'); }} isActive={paginationType === 'token'}>TOKEN</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('send'); router.push('/'); }} isActive={paginationType === 'send'}>SEND</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('onfts'); router.push('/'); }} isActive={paginationType === 'onfts'}>ONFTs</PaginationLink>
               </PaginationItem>
               <PaginationItem>
-                <PaginationLink href="#" onClick={() => { setPaginationType('dvn'); router.push('/'); }} isActive={paginationType === 'dvn'}>DVN</PaginationLink>
+                <PaginationLink href="#" onClick={() => { setPaginationType('more'); router.push('/'); }} isActive={paginationType === 'more'}>MORE</PaginationLink>
               </PaginationItem>
             </PaginationContent>
           </Pagination>
