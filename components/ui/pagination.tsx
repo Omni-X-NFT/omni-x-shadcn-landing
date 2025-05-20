@@ -225,11 +225,46 @@ const brandAssets: BrandAsset[] = [
 // Define Oxi brand assets
 const oxiBrandAssets: BrandAsset[] = [
   {
-    previewUrl: "/oxi-logo.svg", // Placeholder
+    previewUrl: "/oxi-logo.svg",
     name: "Oxi Logo",
-    svgUrl: "/oxi-logo.svg", // Placeholder
-    pngUrl: "/oxi-logo.png", // Placeholder
+    svgUrl: "/oxi-logo.svg",
+    pngUrl: "/oxi-logo.png",
     notes: "Oxi logo",
+  },
+  {
+    previewUrl: "/oxi-mascot-1.png",
+    name: "Oxi Mascot 1",
+    svgUrl: "",
+    pngUrl: "/oxi-mascot-1.png",
+    notes: "Oxi mascot variant 1",
+  },
+  {
+    previewUrl: "/oxi-mascot-2.png",
+    name: "Oxi Mascot 2",
+    svgUrl: "",
+    pngUrl: "/oxi-mascot-2.png",
+    notes: "Oxi mascot variant 2",
+  },
+  {
+    previewUrl: "/oxi-mascot-3.png",
+    name: "Oxi Mascot 3",
+    svgUrl: "",
+    pngUrl: "/oxi-mascot-3.png",
+    notes: "Oxi mascot variant 3",
+  },
+  {
+    previewUrl: "/oxi-mascot-4.png",
+    name: "Oxi Mascot 4",
+    svgUrl: "",
+    pngUrl: "/oxi-mascot-4.png",
+    notes: "Oxi mascot variant 4",
+  },
+  {
+    previewUrl: "/oxi-mascot-5.png",
+    name: "Oxi Mascot 5",
+    svgUrl: "",
+    pngUrl: "/oxi-mascot-5.png",
+    notes: "Oxi mascot variant 5",
   }
 ];
 
@@ -297,11 +332,17 @@ const PaginationOxiBranding = ({ className }: React.ComponentProps<"div">) => (
             </TableCell>
             <TableCell className="font-medium">{asset.name}</TableCell>
             <TableCell>
-              <a href={asset.svgUrl} download title={`Download ${asset.name} SVG`}>
-                <Button variant="outline" size="icon">
+              {asset.svgUrl ? (
+                <a href={asset.svgUrl} download title={`Download ${asset.name} SVG`}>
+                  <Button variant="outline" size="icon">
+                    <DownloadIcon className="h-4 w-4" />
+                  </Button>
+                </a>
+              ) : (
+                <Button variant="outline" size="icon" disabled title="SVG not available">
                   <DownloadIcon className="h-4 w-4" />
                 </Button>
-              </a>
+              )}
             </TableCell>
             <TableCell>
               <a href={asset.pngUrl} download title={`Download ${asset.name} PNG`}>
