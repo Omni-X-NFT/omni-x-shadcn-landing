@@ -127,7 +127,7 @@ interface PaginationAboutProps extends React.ComponentProps<'div'> {
 const PaginationAbout: React.FC<PaginationAboutProps> = ({ className, onButtonClick }) => (
   <div className={className + ' flex flex-col items-center mb-2'} >
     <div className='mb-2'>OmniX is more than a NFT launchpad. We create positive-sum onchain experiences powered by a unified interoperability engine. Click Ready below to get started with our latest release on HyperEVM or explore more options around the website.</div>
-    <Image src={RoadmapPNG} height={600} width={1000} className='my-2 mb-3' alt='Omni X Roadmap'></Image>
+    <Image src={RoadmapPNG} height={600} width={1000} className='my-2 mb-3' alt='OmniX Roadmap'></Image>
     <Button onClick={onButtonClick}> READY <ArrowTopRightIcon/></Button>
   </div>
 )
@@ -158,7 +158,7 @@ const PaginationONFTs = ({className }: React.ComponentProps<"div">) => (
 
 const PaginationToken: React.FC<PaginationAboutProps> = ({ className}) => (
   <div className={className + ' flex flex-col items-center mb-2'}>
-    <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. Omni X ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new onchain experiences will treat the token as a core part of their design. Omni X Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
+    <div className='mb-2'> $OMNIX is a utility token within the omnichain ecosystem. OmniX ONFTs and OApps integrate $OMNIX for transaction and utility fees, while brand new onchain experiences will treat the token as a core part of their design. OmniX Foundation is also exploring the potential for $OMNIX to be used as a governance token and a medium for revenue redistribution of the protocol in the future. </div>
     <iframe id="dexscreener-widget"
         title="DexScreener Trading Chart"
         width="500" height="400"
@@ -180,42 +180,42 @@ type BrandAsset = {
 const brandAssets: BrandAsset[] = [
   {
     previewUrl: "/omnix-color-full-d.svg",
-    name: "Omni X Logo - Color Full",
+    name: "OmniX Logo - Color Full",
     svgUrl: "/omnix-color-full-d.svg",
     pngUrl: "/omnix-color-full-d.png",
     notes: "Primary logo. Use on dark backgrounds.",
   },
   {
     previewUrl: "/omnix-black-full-d.svg",
-    name: "Omni X Logo - Black Full",
+    name: "OmniX Logo - Black Full",
     svgUrl: "/omnix-black-full-d.svg",
     pngUrl: "/omnix-black-full-d.png",
     notes: "Use on light backgrounds.",
   },
   {
     previewUrl: "/omnix-white-full-d.svg",
-    name: "Omni X Logo - White Full",
+    name: "OmniX Logo - White Full",
     svgUrl: "/omnix-white-full-d.svg",
     pngUrl: "/omnix-white-full-d.png",
     notes: "Monochrome version.",
   },
   {
     previewUrl: "/omnix-color-small-d.svg",
-    name: "Omni X Icon - Color",
+    name: "OmniX Icon - Color",
     svgUrl: "/omnix-color-small-d.svg",
     pngUrl: "/omnix-color-small-d.png",
     notes: "Icon/favicon. Use on dark backgrounds.",
   },
   {
     previewUrl: "/omnix-black-small-d.svg",
-    name: "Omni X Icon - Black",
+    name: "OmniX Icon - Black",
     svgUrl: "/omnix-black-small-d.svg",
     pngUrl: "/omnix-black-small-d.png",
     notes: "Icon/favicon. Use on light backgrounds.",
   },
   {
     previewUrl: "/omnix-white-small-d.svg",
-    name: "Omni X Icon - White",
+    name: "OmniX Icon - White",
     svgUrl: "/omnix-white-small-d.svg",
     pngUrl: "/omnix-white-small-d.png",
     notes: "Monochrome icon/favicon.",
@@ -236,7 +236,7 @@ const oxiBrandAssets: BrandAsset[] = [
 const PaginationBranding = ({ className }: React.ComponentProps<"div">) => (
   <div className={cn("flex flex-col items-center mb-2 w-full", className)}>
     <Table>
-      <TableCaption>Official Omni X Brand Assets</TableCaption>
+      <TableCaption>Official OmniX Brand Assets</TableCaption>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className="w-[100px] text-center text-white">Preview</TableHead>

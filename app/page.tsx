@@ -80,7 +80,7 @@ export default function Home() {
       <Image
             aria-hidden
             src={logoSVG}
-            alt="Omni X Logo"
+            alt="OmniX Logo"
             width={84}
             height={84}
             className='fixed left-12 top-6 cursor-pointer hidden sm:block'
@@ -118,7 +118,7 @@ export default function Home() {
           <Pagination>
             <PaginationContent className='flex flex-wrap'>
               <PaginationItem>
-                <PaginationLink href="#" onClick={(e) => { e.preventDefault(); setBrandingKitTab('omniX'); }} isActive={brandingKitTab === 'omniX'}>OMNI X</PaginationLink>
+                <PaginationLink href="#" onClick={(e) => { e.preventDefault(); setBrandingKitTab('omniX'); }} isActive={brandingKitTab === 'omniX'}>OmniX</PaginationLink>
               </PaginationItem>
               <PaginationItem>
                 <PaginationLink href="#" onClick={(e) => { e.preventDefault(); setBrandingKitTab('oxi'); }} isActive={brandingKitTab === 'oxi'}>OXI</PaginationLink>
