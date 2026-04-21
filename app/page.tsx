@@ -206,19 +206,6 @@ export default function Home() {
         </a>
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://discord.gg/omnix"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <DiscordLogoIcon
-            aria-hidden
-            width={20}
-            height={20}
-          />
-          <span className='hidden md:inline'>Discord</span>
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://github.com/Omni-X-NFT"
           target="_blank"
           rel="noopener noreferrer"
