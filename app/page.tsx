@@ -25,7 +25,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import logoSVG from './logo.svg'
-import { DiscordLogoIcon, TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon, ImageIcon } from '@radix-ui/react-icons';
+import { TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon, ImageIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Terms from '@/components/ui/terms'
