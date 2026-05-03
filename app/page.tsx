@@ -25,7 +25,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import logoSVG from './logo.svg'
-import { TwitterLogoIcon, GitHubLogoIcon, PaperPlaneIcon, FileTextIcon, ListBulletIcon, ImageIcon } from '@radix-ui/react-icons';
+import { TwitterLogoIcon, GitHubLogoIcon, FileTextIcon, ListBulletIcon, ImageIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area';
 import Terms from '@/components/ui/terms'
@@ -215,18 +215,6 @@ export default function Home() {
             height={20}
           />
           <span className='hidden md:inline'>Github</span>
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://t.me/omni_x_nft"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <PaperPlaneIcon
-            width={20}
-            height={20}
-          />
-          <span className='hidden md:inline'>Telegram</span>
         </a>
         
 
